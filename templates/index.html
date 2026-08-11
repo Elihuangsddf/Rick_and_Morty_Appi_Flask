@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio · Rick and Morty API{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="portal big"></div>
+    <h1 class="title">RICK &amp; MORTY</h1>
+    <p class="subtitle">Explorador interdimensional de la API oficial. Elige tu destino.</p>
+</section>
+
+<div class="menu-grid">
+    <a href="{{ url_for('personajes') }}" class="menu-card">
+        <div class="menu-emoji">🧑‍🔬</div>
+        <h2>Personajes</h2>
+        <p>Descubre personajes aleatorios o búscalos por su ID.</p>
+        <span class="menu-go">Explorar →</span>
+    </a>
+    <a href="{{ url_for('ubicaciones') }}" class="menu-card">
+        <div class="menu-emoji">🌌</div>
+        <h2>Ubicaciones</h2>
+        <p>Viaja por las dimensiones y localizaciones de la serie.</p>
+        <span class="menu-go">Explorar →</span>
+    </a>
+    <a href="{{ url_for('episodios') }}" class="menu-card">
+        <div class="menu-emoji">🍿</div>
+        <h2>Episodios</h2>
+        <p>Revive los episodios con su código y fecha de estreno.</p>
+        <span class="menu-go">Explorar →</span>
+    </a>
+</div>
+{% endblock %}

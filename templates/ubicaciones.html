@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Ubicaciones · Rick and Morty API{% endblock %}
+
+{% block content %}
+<div class="page">
+    <header class="page-head">
+        <div class="portal small"></div>
+        <div>
+            <h1 class="title small-title">UBICACIÓN</h1>
+            <p class="subtitle">Un lugar en el multiverso...</p>
+        </div>
+    </header>
+
+    <div class="card">
+        <div class="card-image-wrap">
+            <img src="https://rickandmortyapi.com/api/character/avatar/372.jpeg" alt="Imagen fija de ubicación">
+        </div>
+        <div class="card-info">
+            <h2>{{ location.get('name', 'Sin datos') }}</h2>
+            <ul class="info-list">
+                <li><span>Tipo</span> {{ location.get('type', 'Desconocido') }}</li>
+                <li><span>Dimensión</span> {{ location.get('dimension', 'Desconocida') }}</li>
+                <li><span>Residentes</span> {{ location.get('residents', []) | length }}</li>
+                <li><span>ID</span> #{{ location.get('id', '?') }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('ubicaciones') }}" class="reload-btn">🔄 Generar otra ubicación</a>
+    </div>
+</div>
+{% endblock %}

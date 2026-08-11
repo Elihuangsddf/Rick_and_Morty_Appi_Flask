@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Personajes · Rick and Morty API{% endblock %}
+
+{% block content %}
+<div class="page">
+    <header class="page-head">
+        <div class="portal small"></div>
+        <div>
+            <h1 class="title small-title">PERSONAJE</h1>
+            <p class="subtitle">¿Quién saldrá del portal esta vez?</p>
+        </div>
+    </header>
+
+    <form method="POST" action="{{ url_for('personajes') }}" class="search-form" autocomplete="off">
+        <input type="text" name="id_personaje" inputmode="numeric"
+               placeholder="Buscar por ID (ej. 12)">
+        <button type="submit" class="search-btn">🔍 Buscar</button>
+    </form>
+
+    <div class="card">
+        <div class="card-image-wrap">
+            {% set img = character.get('image', '') %}
+            {% if img %}
+                <img src="{{ img }}" alt="{{ character.get('name', 'Personaje') }}">
+            {% else %}
+                <div class="img-placeholder">❓</div>
+            {% endif %}
+        </div>
+        <div class="card-info">
+            <h2>{{ character.get('name', 'Sin datos') }}</h2>
+            {% set status = (character.get('status', '') | lower) %}
+            {% if status %}
+                <span class="badge badge-{{ status }}">{{ character.get('status') }}</span>
+            {% endif %}
+            <ul class="info-list">
+                <li><span>Ubicación</span> {{ character.get('location', {}).get('name', 'Desconocida') }}</li>
+                <li><span>Especie</span> {{ character.get('species', 'Desconocida') }}</li>
+                <li><span>Origen</span> {{ character.get('origin', {}).get('name', 'Desconocido') }}</li>
+                <li><span>Género</span> {{ character.get('gender', 'Desconocido') }}</li>
+                <li><span>ID</span> #{{ character.get('id', '?') }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('personajes') }}" class="reload-btn">🔄 Generar otro personaje</a>
+    </div>
+</div>
+{% endblock %}

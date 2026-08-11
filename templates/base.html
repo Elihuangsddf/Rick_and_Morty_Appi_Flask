@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Rick and Morty API{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="floats" aria-hidden="true">
+        <span class="float-orb orb-1"></span>
+        <span class="float-orb orb-2"></span>
+        <span class="float-orb orb-3"></span>
+        <span class="float-orb orb-4"></span>
+        <span class="float-orb orb-5"></span>
+        <span class="float-orb orb-6"></span>
+        <span class="shooting-star"></span>
+        <span class="shooting-star ss-2"></span>
+    </div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand">
+            <span class="brand-portal"></span> RICK &amp; MORTY
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('personajes') }}" class="{{ 'active' if request.endpoint == 'personajes' }}">Personajes</a>
+            <a href="{{ url_for('ubicaciones') }}" class="{{ 'active' if request.endpoint == 'ubicaciones' }}">Ubicaciones</a>
+            <a href="{{ url_for('episodios') }}" class="{{ 'active' if request.endpoint == 'episodios' }}">Episodios</a>
+        </div>
+    </nav>
+
+    <main class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Hecho con 🧪 usando <a href="https://rickandmortyapi.com" target="_blank" rel="noopener">The Rick and Morty API</a> · Changañas Team</p>
+    </footer>
+</body>
+</html>
