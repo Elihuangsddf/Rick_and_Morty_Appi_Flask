@@ -12,13 +12,25 @@ La idea es sencilla: eliges entre personajes, ubicaciones y episodios, y descubr
 
 Elige tu destino desde las tarjetas de **Personajes**, **Ubicaciones** y **Episodios**. La barra de navegación permite cambiar de sección en cualquier momento.
 
+![Pantalla principal de Rick and Morty Flask con el menú de personajes, ubicaciones y episodios](docs/images/inicio.png)
+
 ### Personajes 🧑‍🔬
 
 Consulta la imagen, el estado, la especie, el origen, la ubicación, el género y el ID de un personaje. Escribe un ID, como `12`, y pulsa **Buscar**, o utiliza **Generar otro personaje** para descubrir uno aleatorio.
 
-### Ubicaciones y episodios 🌌
+![Pantalla de personajes con el buscador por ID y la ficha de Chair-Waiter](docs/images/personajes.png)
 
-Explora una ubicación con su tipo, dimensión y número de residentes, o un episodio con su código, fecha de estreno y número de personajes. Cada sección tiene un botón para generar otro resultado.
+### Ubicaciones 🌌
+
+Explora una ubicación con su tipo, dimensión y número de residentes. Pulsa **Generar otra ubicación** para descubrir otro lugar.
+
+![Pantalla de ubicaciones con la ficha del planeta Alphabetrium](docs/images/ubicaciones.png)
+
+### Episodios 🍿
+
+Consulta un episodio con su código, fecha de estreno y número de personajes. Pulsa **Generar otro episodio** para obtener otro resultado.
+
+![Pantalla de episodios con la ficha de Rixty Minutes, código S01E08](docs/images/episodios.png)
 
 Las imágenes de ubicaciones y episodios son ilustraciones fijas tomadas de avatares de personajes; no representan el resultado consultado.
 
@@ -100,6 +112,7 @@ La versión actual no requiere crear un archivo `.env` ni lo carga automáticame
 ├── requirements.txt       # Dependencias de Python
 ├── README.md              # Presentación y guía de uso
 ├── .gitignore             # Exclusiones de archivos locales y privados
+├── docs/images/           # Capturas de la aplicación para el README
 ├── templates/
 │   ├── base.html          # Navegación, mensajes y estructura compartida
 │   ├── index.html         # Menú principal

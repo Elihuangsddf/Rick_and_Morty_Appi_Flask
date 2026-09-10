@@ -37,7 +37,6 @@ dist/
 # Configuracion local de editores y herramientas
 .vscode/
 .idea/
-.codex/
 
 # Archivos del sistema operativo
 .DS_Store
