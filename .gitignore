@@ -1,0 +1,45 @@
+# Credenciales y configuracion privada
+.env
+.env.*
+!.env.example
+!.env.*.example
+.flaskenv
+instance/
+secrets/
+credentials.json
+credentials-*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+ENV/
+
+# Cache y archivos generados
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+build/
+dist/
+*.egg-info/
+*.log
+
+# Configuracion local de editores y herramientas
+.vscode/
+.idea/
+.codex/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
